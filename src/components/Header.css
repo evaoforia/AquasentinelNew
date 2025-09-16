@@ -1,0 +1,172 @@
+.header {
+  background: white;
+  border-bottom: 1px solid #e5e7eb;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0;
+}
+
+.logo-link {
+  display: flex;
+  align-items: center;
+}
+
+.logo-icon {
+  width: 32px;
+  height: 32px;
+  position: relative;
+}
+
+.logo-segments {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.segment {
+  position: absolute;
+  border-radius: 2px;
+}
+
+.segment-1 {
+  width: 14px;
+  height: 14px;
+  background: #4285f4;
+  top: 0;
+  left: 0;
+  border-radius: 50% 0 50% 0;
+}
+
+.segment-2 {
+  width: 14px;
+  height: 14px;
+  background: #34a853;
+  top: 0;
+  right: 0;
+  border-radius: 0 50% 0 50%;
+}
+
+.segment-3 {
+  width: 14px;
+  height: 14px;
+  background: #fbbc04;
+  bottom: 0;
+  left: 0;
+  border-radius: 50% 0 50% 0;
+}
+
+.segment-4 {
+  width: 14px;
+  height: 14px;
+  background: #ea4335;
+  bottom: 0;
+  right: 0;
+  border-radius: 0 50% 0 50%;
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.nav-links a {
+  color: #5f6368;
+  font-weight: 500;
+  font-size: 14px;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: #1a73e8;
+}
+
+.dropdown a {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mobile-menu-btn {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.mobile-menu-btn span {
+  width: 20px;
+  height: 2px;
+  background: #5f6368;
+  transition: all 0.3s ease;
+}
+
+@media (max-width: 768px) {
+  .nav-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transform: translateY(-100%);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+  }
+
+  .nav-menu-open {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    padding: 20px;
+    gap: 16px;
+  }
+
+  .nav-actions {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: flex;
+  }
+
+  .mobile-menu-btn.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+
+  .mobile-menu-btn.active span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .mobile-menu-btn.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -6px);
+  }
+}
